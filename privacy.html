@@ -58,7 +58,7 @@
 <ul>
   <li><strong>רכישות</strong> — ביטקוין עצמי, ביטקוין מהחזרי אשראי ואתריום: תאריך, סכום בשקלים, מחיר המטבע, כמות, מספר אסמכתא והערות.</li>
   <li><strong>מכירות</strong> (לדוח רווח הון): מטבע, כמות, תאריך, תמורה בשקלים והערות.</li>
-  <li><strong>קובצי קבלות</strong> — תמונה או PDF של אישור רכישה שסרקתם או צירפתם לרכישה (וגם תמונה מוקטנת שלה) נשמרים יחד עם הרכישה שאליה הם שייכים, באחסון קבצים פרטי שרק החשבון שלכם יכול לפתוח. הקובץ נמחק כשמסירים את הקבלה מהרכישה, כשמוחקים את הרכישה או את התיק שלה, או כשמוחקים את החשבון.</li>
+  <li><strong>קובצי קבלות</strong> — תמונה או PDF של אישור רכישה שסרקתם או צירפתם לרכישה (וגם תמונה מוקטנת שלה) נשמרים יחד עם הרכישה שאליה הם שייכים, באחסון קבצים פרטי ששייך לחשבון שלכם ואינו מוצג למשתמשים אחרים. הקובץ נמחק כשמסירים את הקבלה מהרכישה, כשמוחקים את הרכישה או את התיק שלה, או כשמוחקים את החשבון.</li>
   <li><strong>התראות מחיר</strong>: מטבע, כיוון (מעל/מתחת), מחיר יעד, האם פעילה ומתי הופעלה.</li>
   <li><strong>הגדרות</strong>: מטבע תצוגה, ערכת נושא, פלטת צבעים, אייקון ולשונית אחרונה; וכן מחירי המטבעות האחרונים שנטענו (מטמון).</li>
 </ul>
@@ -72,7 +72,7 @@
 <h3>1.5 נתוני תקלות</h3>
 <ul>
   <li><strong>Sentry</strong> — דוחות קריסה ותקלות מגרסאות הייצור: סוג השגיאה, מעקב טכני (stack trace), גרסת האפליקציה, דגם ומערכת הפעלה, ומזהה משתמש פנימי. לפני השליחה מוסרים נתוני בקשות, הודעות קונסול ופרמטרים מכתובות. לא נשלחים נתוני הרכישות שלכם.</li>
-  <li><strong>יומן תקלות פנימי</strong> — הודעת שגיאה קצרה (עד 500 תווים), מעקב טכני (עד 2,000 תווים), נתיב המסך (ללא פרמטרים), גרסה, פלטפורמה ומזהה משתמש. נגיש רק למפתח.</li>
+  <li><strong>יומן תקלות פנימי</strong> — הודעת שגיאה קצרה (עד 500 תווים), מעקב טכני (עד 2,000 תווים), נתיב המסך (ללא פרמטרים), גרסה, פלטפורמה ומזהה משתמש.</li>
 </ul>
 <h3>1.6 מידע שנשאר במכשיר בלבד</h3>
 <ul>
@@ -97,12 +97,11 @@
 </ul>
 <p>איננו משתמשים במידע לפרסום, איננו עוקבים אחריכם בין אפליקציות ואתרים, ואיננו שולחים דיוור שיווקי — ולכן אין רשימת תפוצה שיש להסיר ממנה.</p>
 
-<h2>5. אבטחה וגישה</h2>
+<h2>5. אבטחה</h2>
 <ul>
   <li>הנתונים נשמרים במסד נתונים של <strong>Supabase</strong> (PostgreSQL), מוצפנים בהעברה (TLS).</li>
-  <li>קובצי הקבלות נשמרים באחסון קבצים פרטי באותו פרויקט Supabase; כל משתמש ניגש רק לקבצים של החשבון שלו.</li>
-  <li><strong>הרשאות ברמת השורה (RLS)</strong> מבטיחות שכל משתמש ניגש רק לנתונים שלו.</li>
-  <li><strong>גישת תמיכה:</strong> המפתח (מנהל יחיד) רואה את רשימת כתובות האימייל של המשתמשים ואת סטטוס האישור שלהם, ויכול — לצורך תמיכה ואיתור תקלות בלבד — לצפות באפליקציה כפי שמשתמש מסוים רואה אותה. כל גישה כזו מתועדת ביומן ביקורת (אימייל המנהל, אימייל המשתמש ומועד).</li>
+  <li>קובצי הקבלות נשמרים באחסון קבצים פרטי באותו פרויקט Supabase, בנפרד לכל חשבון.</li>
+  <li><strong>הרשאות ברמת השורה (RLS)</strong> מפרידות בין הנתונים של כל חשבון לבין חשבונות אחרים.</li>
 </ul>
 
 <h2>6. ספקי שירות (מעבדי מידע)</h2>
@@ -126,7 +125,7 @@
   <li><strong>יומן התקלות הפנימי</strong> — נמחק יחד עם החשבון.</li>
   <li><strong>Sentry</strong> — נמחק אוטומטית בתום תקופת השמירה של Sentry (עד 90 יום).</li>
   <li><strong>רשומות עסקאות Apple</strong> — לאחר מחיקת החשבון נשמרות <em>ללא קישור אליכם</em> (מזהה המשתמש מוסר), כרשומה של עסקאות Apple הנדרשת לטיפול בהודעות מנוי, החזרים ורישום כספי.</li>
-  <li><strong>יומן ביקורת של גישת תמיכה</strong> — נשמר כרשומת אבטחה גם לאחר מחיקת החשבון.</li>
+  <li><strong>רשומות ביקורת אבטחה</strong> — נשמרות כרשומת אבטחה גם לאחר מחיקת החשבון.</li>
 </ul>
 
 <h2>8. מחיקת החשבון</h2>
@@ -169,7 +168,7 @@
 <ul>
   <li><strong>Purchases</strong> — self-bought Bitcoin, Bitcoin from credit-card rebates, and Ethereum: date, amount in ₪, coin price, quantity, reference number and notes.</li>
   <li><strong>Sales</strong> (for the capital-gains report): coin, quantity, date, proceeds in ₪ and notes.</li>
-  <li><strong>Receipt files</strong> — a photo or PDF of a purchase confirmation that you scan or attach to a purchase (and a small preview of it) is kept with the purchase it belongs to, in private file storage that only your account can open. It is deleted when you remove the receipt from the purchase, delete the purchase or its portfolio, or delete your account.</li>
+  <li><strong>Receipt files</strong> — a photo or PDF of a purchase confirmation that you scan or attach to a purchase (and a small preview of it) is kept with the purchase it belongs to, in private file storage that belongs to your account and is not shown to other users. It is deleted when you remove the receipt from the purchase, delete the purchase or its portfolio, or delete your account.</li>
   <li><strong>Price alerts</strong>: coin, direction (above/below), target price, whether active and when triggered.</li>
   <li><strong>Settings</strong>: display currency, theme, colour palette, icon and last tab; plus the last loaded coin prices (cache).</li>
 </ul>
@@ -183,7 +182,7 @@
 <h3>1.5 Error data</h3>
 <ul>
   <li><strong>Sentry</strong> — crash and error reports from production builds: error type, stack trace, app version, device model and OS, and an internal user ID. Request data, console messages and URL parameters are removed before sending. Your purchase data is not sent.</li>
-  <li><strong>Internal error log</strong> — a short error message (≤500 characters), stack trace (≤2,000 characters), screen path (no parameters), version, platform and user ID. Readable only by the developer.</li>
+  <li><strong>Internal error log</strong> — a short error message (≤500 characters), stack trace (≤2,000 characters), screen path (no parameters), version, platform and user ID.</li>
 </ul>
 <h3>1.6 Data that stays on your device</h3>
 <ul>
@@ -208,12 +207,11 @@
 </ul>
 <p>We don't use your data for advertising, don't track you across apps or websites, and send no marketing email — so there is no mailing list to unsubscribe from.</p>
 
-<h2>5. Security and access</h2>
+<h2>5. Security</h2>
 <ul>
   <li>Data is stored in a <strong>Supabase</strong> (PostgreSQL) database and encrypted in transit (TLS).</li>
-  <li>Receipt files are kept in private file storage in the same Supabase project; each user can access only the files of their own account.</li>
-  <li><strong>Row-Level Security (RLS)</strong> ensures each user can access only their own data.</li>
-  <li><strong>Support access:</strong> the developer (a single administrator) can see the list of user email addresses and their approval status and can — for support and troubleshooting only — view the app as a specific user sees it. Every such access is recorded in an audit log (administrator email, user email and time).</li>
+  <li>Receipt files are kept in private file storage in the same Supabase project, separately for each account.</li>
+  <li><strong>Row-Level Security (RLS)</strong> keeps each account's data separate from other accounts.</li>
 </ul>
 
 <h2>6. Service providers (processors)</h2>
@@ -237,7 +235,7 @@
   <li><strong>Internal error log</strong> — deleted together with your account.</li>
   <li><strong>Sentry</strong> — deleted automatically at the end of Sentry's retention period (up to 90 days).</li>
   <li><strong>Apple transaction records</strong> — after account deletion they are kept <em>unlinked from you</em> (the user ID is removed), as a record of Apple transactions needed for subscription notifications, refunds and financial records.</li>
-  <li><strong>Support-access audit log</strong> — kept as a security record, including after account deletion.</li>
+  <li><strong>Security audit records</strong> — kept as a security record, including after account deletion.</li>
 </ul>
 
 <h2>8. Deleting your account</h2>
